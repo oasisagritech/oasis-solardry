@@ -1,0 +1,24 @@
+# SolarDry
+
+SolarDry is a sensor and fan-control kit for an indirect forced-air solar cabinet or tunnel dryer, for sun-dried tomatoes, dates and herbs such as mint, basil, hibiscus and marjoram. Two humidity-temperature sensors watch the chamber and the exhaust. One sample tray sits on a small load cell so the water lost can be tracked in grams without opening the door. It shows when the weight curve flattens (the batch is dry), warns when the chamber is too hot, and suggests when to close the vents at night so the batch does not take dew back up. An optional sensor measures sun strength or collector air temperature.
+
+**Stage: research prototype. No physical build, no real data, no field trial yet.** All numbers in the tests are made up to check the arithmetic. Part prices are blank because they have not been checked. The OpenSCAD file has not been rendered, sliced or printed.
+
+## Contents
+- `src/solardry/core.py` - the calculation
+- `src/solardry/export.py` - writes the shared Oasis export format (checked by [oasis-discovery](https://github.com/oasisagritech/oasis-discovery))
+- `bom/parts_list.csv` - parts, no prices yet
+- `hardware/openscad/load_cell_tray_mount.scad` - editable mount, CAD drafted only
+- `hardware/wiring.md` - how the parts connect
+- `docs/FIELD_PROTOCOL.md` - how to run a first honest test
+- `tests/` - `pytest -q`
+
+## Known limits
+- Numbers marked 'owner design value' come from the owner's spec and have not been validated in any field or bench test.
+- The overheating limit (55 to 60 degC) and the 10 to 12 percent target moisture are owner design values for tomatoes and herbs; dates and other products need their own values, and export buyers set their own moisture specifications.
+- Moisture needs the dry mass of the sample, which you must find once per product by oven-drying a sample or by drying a tray to constant weight; without it the code can only show weight loss.
+- A sample tray may not represent the other trays.
+- The code reports and advises; it does not switch a fan or damper by itself in this version.
+- Nothing has been built or measured yet.
+
+MIT licence. Author: Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech. Works offline; no cloud service.
