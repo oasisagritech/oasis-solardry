@@ -12,6 +12,7 @@ SolarDry is a sensor and fan-control kit for an indirect forced-air solar cabine
 - `hardware/wiring.md` - how the parts connect
 - `docs/FIELD_PROTOCOL.md` - how to run a first honest test
 - `tests/` - `pytest -q`
+- `sim/` - virtual build: simulated drying runs through the dry-point logic, with findings (`sim/README.md`)
 
 ## Known limits
 - Numbers marked 'owner design value' come from the owner's spec and have not been validated in any field or bench test.
