@@ -30,9 +30,10 @@ def test_one_point_of_starting_moisture_error_wrecks_the_dry_call():
     assert r["never_said_dry"] > 0.2 and r["share_still_above_13pct"] > 0.4
 
 
-def test_checking_flatness_only_while_the_chamber_is_hot_works_without_a_dry_mass():
+def test_the_kits_hot_flat_rule_calls_dry_without_a_dry_mass_and_never_too_early():
     r = run("HX711 noise 0.2 g")["weight_flat_while_chamber_hot"]
-    assert 0.09 < r["median_true_mc_when_first_flat"] < 0.13
+    assert 0.07 < r["median_true_mc_when_first_flat"] < 0.11
+    assert r["share_first_flat_above_13pct"] == 0
 
 
 def test_uses_the_kits_own_values():

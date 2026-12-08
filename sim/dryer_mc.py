@@ -25,7 +25,7 @@ STEP_H = 10 / 60                       # field protocol: every 10 minutes
 DAYS = 6
 N = int(DAYS * 24 / STEP_H)
 LOAD_HOUR = 8
-HOT_FLAT_C = 40.0
+FLAT_WINDOW = 9                                   # the kit default for dry_by_flat_curve (90 minutes at 10-minute reads)
 
 
 @dataclass(frozen=True)
@@ -100,9 +100,9 @@ def evaluate(s: Setup, runs: int, seed: int) -> dict:
         else:
             flat_mc.append(true_mc[i_flat])
             flat_night += not (6 <= (t[i_flat] + LOAD_HOUR) % 24 < 18)
-        # Candidate rule, not in the kit: only call the curve flat while the chamber is drying hard.
-        i_hot = next((i for i in range(start, N) if (chamber[i - 5:i + 1] >= HOT_FLAT_C).all()
-                      and core.weight_flat(list(meas[:i + 1]))), None)
+        # The kit's dry_by_flat_curve: flat only counts while the chamber is drying hard.
+        i_hot = next((i for i in range(start, N)
+                      if core.dry_by_flat_curve(list(meas[:i + 1]), list(chamber[:i + 1]), window=FLAT_WINDOW)), None)
         if i_hot is None:
             never_hot_flat += 1
         else:

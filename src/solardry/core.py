@@ -23,11 +23,28 @@ def is_dry(mass_g, dry_mass_g, target_mc_wb=TARGET_MC_WB):
 
 
 def weight_flat(masses_g, window=6, tol_g=0.5):
-    """True when the last `window` weights vary by no more than tol_g (curve has flattened)."""
+    """True when the last `window` weights vary by no more than tol_g (curve has flattened).
+    On its own this also fires every evening; use dry_by_flat_curve to call a batch dry."""
     if len(masses_g) < window:
         return False
     recent = masses_g[-window:]
     return max(recent) - min(recent) <= tol_g
+
+
+HOT_CHAMBER_C = 40.0      # starting value from the virtual build; set it from a real run
+
+
+def dry_by_flat_curve(masses_g, chamber_c, window=9, tol_g=0.5, min_chamber_c=HOT_CHAMBER_C):
+    """True when the weight curve is flat while the chamber is hot.
+
+    A flat curve alone is not a dry batch: drying stops every evening, so the weight stops
+    falling with the slices still wet. The curve only means "dry" if it stays flat while the
+    chamber is at least min_chamber_c for the whole window (lists aligned, newest last)."""
+    if len(chamber_c) != len(masses_g):
+        raise ValueError("need one chamber temperature per weight")
+    if len(masses_g) < window:
+        return False
+    return weight_flat(masses_g, window, tol_g) and min(chamber_c[-window:]) >= min_chamber_c
 
 
 def too_hot(chamber_c, limit=MAX_CHAMBER_C):

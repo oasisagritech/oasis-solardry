@@ -28,14 +28,18 @@ Nothing here is measured. It shows where the design is weak before parts are bou
 | Rule | True moisture when first "flat" (median) | First "flat" above 20% moisture |
 | --- | --- | --- |
 | `weight_flat` as it is | **71%** | **100%** |
-| `weight_flat`, checked only while the chamber is at 40 °C or more (not in the kit) | 11.4% | 27% above 13% |
+| Flat for 1 hour while the chamber is at 40 °C or more | 11.4% | 27% above 13% |
+| **`dry_by_flat_curve` (added to the kit): flat for 90 minutes while the chamber is at 40 °C or more** | **8.3%** | **0% above 13%**; 19% of runs never called dry in 6 days |
 
 1. **`weight_flat` cannot say a batch is dry on its own.** Drying stops every evening, so the
    weight stops falling and the curve looks flat on the first evening of every run, with the slices
-   still about 70% water. Only treat a flat curve as "dry" while the chamber is hot (for example at
-   least 40 °C for the whole window). Checked that way, it called the batch done at a median 11.4%
-   moisture, without needing a dry mass. The kit has the chamber temperature, so this is a small
-   change; it has not been made in `core.py` because the 40 °C value needs to come from a real run.
+   still about 70% water. **Fixed:** `core.py` now has `dry_by_flat_curve`, which counts a flat
+   curve as dry only while the chamber stays at 40 °C or more for the whole window. With a 1-hour
+   window it still called 27% of batches dry above 13% (a mould risk), so the window is 90 minutes
+   (nine 10-minute reads): no batch was called dry above 13%, at a median 8.3% moisture, without
+   needing a dry mass. It errs towards over-drying, and 19% of runs (cloudy spells) were never
+   called dry in six days, so check those by hand. The 40 °C value (`HOT_CHAMBER_C`) is a starting
+   point; set it from a real run.
 2. **The starting-moisture route to the dry mass is too sensitive for wet produce.** At 93% water
    the dry matter is 7% of the tray, so one point of error in the starting moisture changes the dry
    mass by about 14%. With a single oven test off by up to a point, two thirds of the runs that were

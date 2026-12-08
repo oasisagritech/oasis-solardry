@@ -25,9 +25,9 @@
         "share_first_flat_at_night": 0.3233333333333333
       },
       "weight_flat_while_chamber_hot": {
-        "never_flat": 0.08,
-        "median_true_mc_when_first_flat": 0.11061152778593894,
-        "share_first_flat_above_13pct": 0.17028985507246377
+        "never_flat": 0.12333333333333334,
+        "median_true_mc_when_first_flat": 0.0881926645309298,
+        "share_first_flat_above_13pct": 0.0
       }
     },
     "HX711 noise 0.2 g": {
@@ -51,9 +51,9 @@
         "share_first_flat_at_night": 0.5766666666666667
       },
       "weight_flat_while_chamber_hot": {
-        "never_flat": 0.09333333333333334,
-        "median_true_mc_when_first_flat": 0.11367377870643469,
-        "share_first_flat_above_13pct": 0.27205882352941174
+        "never_flat": 0.18666666666666668,
+        "median_true_mc_when_first_flat": 0.08272656682971453,
+        "share_first_flat_above_13pct": 0.0
       }
     },
     "zero drift 0.05 g/degC": {
@@ -77,9 +77,9 @@
         "share_first_flat_at_night": 0.6266666666666667
       },
       "weight_flat_while_chamber_hot": {
-        "never_flat": 0.09333333333333334,
-        "median_true_mc_when_first_flat": 0.11541840175406087,
-        "share_first_flat_above_13pct": 0.3125
+        "never_flat": 0.2,
+        "median_true_mc_when_first_flat": 0.08502347816008665,
+        "share_first_flat_above_13pct": 0.004166666666666667
       }
     },
     "dry mass from one oven test (+-1 point of moisture)": {
@@ -103,9 +103,9 @@
         "share_first_flat_at_night": 0.5766666666666667
       },
       "weight_flat_while_chamber_hot": {
-        "never_flat": 0.09333333333333334,
-        "median_true_mc_when_first_flat": 0.11367377870643469,
-        "share_first_flat_above_13pct": 0.27205882352941174
+        "never_flat": 0.18666666666666668,
+        "median_true_mc_when_first_flat": 0.08272656682971453,
+        "share_first_flat_above_13pct": 0.0
       }
     },
     "dry mass from three oven tests averaged": {
@@ -129,9 +129,9 @@
         "share_first_flat_at_night": 0.5766666666666667
       },
       "weight_flat_while_chamber_hot": {
-        "never_flat": 0.09333333333333334,
-        "median_true_mc_when_first_flat": 0.11367377870643469,
-        "share_first_flat_above_13pct": 0.27205882352941174
+        "never_flat": 0.18666666666666668,
+        "median_true_mc_when_first_flat": 0.08272656682971453,
+        "share_first_flat_above_13pct": 0.0
       }
     },
     "vents closed at night, ideal scale": {
@@ -155,9 +155,9 @@
         "share_first_flat_at_night": 0.3233333333333333
       },
       "weight_flat_while_chamber_hot": {
-        "never_flat": 0.07333333333333333,
-        "median_true_mc_when_first_flat": 0.10766203486158615,
-        "share_first_flat_above_13pct": 0.14388489208633093
+        "never_flat": 0.09666666666666666,
+        "median_true_mc_when_first_flat": 0.08713252921288561,
+        "share_first_flat_above_13pct": 0.0
       }
     }
   }
