@@ -1,5 +1,5 @@
 // SolarDry: mount that holds one sample tray on a load cell, keeping the rest of the rack off it
-// CAD drafted. Not yet rendered, sliced or printed. Check every dimension against the real part first.
+// CAD drafted. Rendered to STL; not sliced or printed. Check every dimension against the real part first.
 tray_w = 300;    // mm, sample tray width (measure yours)
 cell_l = 80; cell_w = 13; cell_t = 13;   // mm, bar load cell (measure yours)
 plate_t = 5;
