@@ -1,10 +1,10 @@
 # SolarDry
 
-**Software prototype (TRL 3)** · Drying logic and CSV export. [Synthetic checks and limits](SOFTWARE-EVIDENCE.md). Hardware and field performance remain unverified.
+**Concept (TRL 2)** · Drying logic and CSV export: software checked on synthetic data only ([checks and limits](SOFTWARE-EVIDENCE.md)). No physical build, real data or field trial yet.
 
 SolarDry is a sensor and fan-control kit for an indirect forced-air solar cabinet or tunnel dryer, for sun-dried tomatoes, dates and herbs such as mint, basil, hibiscus and marjoram. Two humidity-temperature sensors watch the chamber and the exhaust. One sample tray sits on a small load cell so the water lost can be tracked in grams without opening the door. It shows when the weight curve stays flat while the chamber is hot (the batch is dry; a curve that flattens in the evening only means drying has stopped), warns when the chamber is too hot, and suggests when to close the vents at night so the batch does not take dew back up. An optional sensor measures sun strength or collector air temperature.
 
-**Stage: research prototype. No physical build, no real data, no field trial yet.** All numbers in the tests are made up to check the arithmetic. Part prices are blank because they have not been checked. Physical print and fit checks are pending.
+**Stage: concept. No physical build, no real data, no field trial yet.** All numbers in the tests are made up to check the arithmetic. Part prices are blank because they have not been checked. The OpenSCAD file has not been rendered, sliced or printed.
 
 ## Contents
 - `src/solardry/core.py` - the calculation
