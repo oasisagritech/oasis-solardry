@@ -3,15 +3,15 @@ cff-version: 1.2.0
 message: If you use this work, please cite it as below.
 type: software
 title: 'SolarDry: chamber climate and tray weight-loss monitoring for indirect solar dryers'
-abstract: 'Sensors for an indirect forced-air solar dryer: chamber and exhaust temperature and humidity,
-  and the weight loss of one sample tray, with a signal for when the batch is dry and a warning when the
-  chamber is too hot. It is a research prototype; nothing has been built or measured yet.'
+abstract: SolarDry software prototype for drying logic and csv export. A flat weight at 35 °C stayed unflagged.
+  The model flagged the final nine-reading hot plateau. The existing model also ran 50 repeats per setting
+  with seed 20261215. Physical calibration and field validation are pending.
 authors:
 - given-names: Hicham
   family-names: Haddad
   affiliation: Oasis Agritech
   orcid: https://orcid.org/0009-0006-3958-1190
-version: 0.1.0
+version: 0.2.0
 license: MIT
 repository-code: https://github.com/oasisagritech/oasis-solardry
 url: https://oasisagritech.org/products/solardry/

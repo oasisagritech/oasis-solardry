@@ -1,0 +1,164 @@
+{
+  "note": "Predicted from assumed drying behaviour and sensor errors; not measured.",
+  "runs": 50,
+  "seed": 20261215,
+  "target_mc_wb": 0.11,
+  "settings": {
+    "ideal scale, exact dry mass": {
+      "setup": {
+        "noise_g": 0.0,
+        "drift_g_per_c": 0.0,
+        "initial_mc_sd": 0.0,
+        "oven_subsamples": 1,
+        "vents_closed_at_night": false
+      },
+      "is_dry": {
+        "never_said_dry": 0.12,
+        "median_true_mc_when_said_dry": 0.10897791914231977,
+        "share_still_above_13pct": 0.0,
+        "share_within_1_point_of_target": 1.0
+      },
+      "weight_flat": {
+        "never_flat": 0.0,
+        "median_true_mc_when_first_flat": 0.6972683779063764,
+        "share_first_flat_above_20pct": 0.98,
+        "share_first_flat_at_night": 0.28
+      },
+      "weight_flat_while_chamber_hot": {
+        "never_flat": 0.16,
+        "median_true_mc_when_first_flat": 0.08813833573321422,
+        "share_first_flat_above_13pct": 0.0
+      }
+    },
+    "HX711 noise 0.2 g": {
+      "setup": {
+        "noise_g": 0.2,
+        "drift_g_per_c": 0.0,
+        "initial_mc_sd": 0.0,
+        "oven_subsamples": 1,
+        "vents_closed_at_night": false
+      },
+      "is_dry": {
+        "never_said_dry": 0.1,
+        "median_true_mc_when_said_dry": 0.11207865555063071,
+        "share_still_above_13pct": 0.0,
+        "share_within_1_point_of_target": 0.9555555555555556
+      },
+      "weight_flat": {
+        "never_flat": 0.0,
+        "median_true_mc_when_first_flat": 0.6972683779063764,
+        "share_first_flat_above_20pct": 0.98,
+        "share_first_flat_at_night": 0.56
+      },
+      "weight_flat_while_chamber_hot": {
+        "never_flat": 0.22,
+        "median_true_mc_when_first_flat": 0.08459537745624998,
+        "share_first_flat_above_13pct": 0.02564102564102564
+      }
+    },
+    "zero drift 0.05 g/degC": {
+      "setup": {
+        "noise_g": 0.2,
+        "drift_g_per_c": 0.05,
+        "initial_mc_sd": 0.0,
+        "oven_subsamples": 1,
+        "vents_closed_at_night": false
+      },
+      "is_dry": {
+        "never_said_dry": 0.1,
+        "median_true_mc_when_said_dry": 0.09274909281906953,
+        "share_still_above_13pct": 0.0,
+        "share_within_1_point_of_target": 0.26666666666666666
+      },
+      "weight_flat": {
+        "never_flat": 0.0,
+        "median_true_mc_when_first_flat": 0.6972683779063764,
+        "share_first_flat_above_20pct": 0.98,
+        "share_first_flat_at_night": 0.64
+      },
+      "weight_flat_while_chamber_hot": {
+        "never_flat": 0.24,
+        "median_true_mc_when_first_flat": 0.08456071037806184,
+        "share_first_flat_above_13pct": 0.02631578947368421
+      }
+    },
+    "dry mass from one oven test (+-1 point of moisture)": {
+      "setup": {
+        "noise_g": 0.2,
+        "drift_g_per_c": 0.0,
+        "initial_mc_sd": 0.01,
+        "oven_subsamples": 1,
+        "vents_closed_at_night": false
+      },
+      "is_dry": {
+        "never_said_dry": 0.44,
+        "median_true_mc_when_said_dry": 0.19136105674480505,
+        "share_still_above_13pct": 0.7857142857142857,
+        "share_within_1_point_of_target": 0.10714285714285714
+      },
+      "weight_flat": {
+        "never_flat": 0.0,
+        "median_true_mc_when_first_flat": 0.6972683779063764,
+        "share_first_flat_above_20pct": 0.98,
+        "share_first_flat_at_night": 0.56
+      },
+      "weight_flat_while_chamber_hot": {
+        "never_flat": 0.22,
+        "median_true_mc_when_first_flat": 0.08459537745624998,
+        "share_first_flat_above_13pct": 0.02564102564102564
+      }
+    },
+    "dry mass from three oven tests averaged": {
+      "setup": {
+        "noise_g": 0.2,
+        "drift_g_per_c": 0.0,
+        "initial_mc_sd": 0.01,
+        "oven_subsamples": 3,
+        "vents_closed_at_night": false
+      },
+      "is_dry": {
+        "never_said_dry": 0.4,
+        "median_true_mc_when_said_dry": 0.15695585867632605,
+        "share_still_above_13pct": 0.6,
+        "share_within_1_point_of_target": 0.13333333333333333
+      },
+      "weight_flat": {
+        "never_flat": 0.0,
+        "median_true_mc_when_first_flat": 0.6972683779063764,
+        "share_first_flat_above_20pct": 0.98,
+        "share_first_flat_at_night": 0.56
+      },
+      "weight_flat_while_chamber_hot": {
+        "never_flat": 0.22,
+        "median_true_mc_when_first_flat": 0.08459537745624998,
+        "share_first_flat_above_13pct": 0.02564102564102564
+      }
+    },
+    "vents closed at night, ideal scale": {
+      "setup": {
+        "noise_g": 0.0,
+        "drift_g_per_c": 0.0,
+        "initial_mc_sd": 0.0,
+        "oven_subsamples": 1,
+        "vents_closed_at_night": true
+      },
+      "is_dry": {
+        "never_said_dry": 0.08,
+        "median_true_mc_when_said_dry": 0.10930787228790854,
+        "share_still_above_13pct": 0.0,
+        "share_within_1_point_of_target": 1.0
+      },
+      "weight_flat": {
+        "never_flat": 0.0,
+        "median_true_mc_when_first_flat": 0.6972683779063764,
+        "share_first_flat_above_20pct": 0.98,
+        "share_first_flat_at_night": 0.28
+      },
+      "weight_flat_while_chamber_hot": {
+        "never_flat": 0.16,
+        "median_true_mc_when_first_flat": 0.08364777938998548,
+        "share_first_flat_above_13pct": 0.0
+      }
+    }
+  }
+}

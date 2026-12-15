@@ -1,0 +1,63 @@
+$ python -m pytest -p no:cacheprovider -q -rA
+
+............                                                             [100%]
+=================================== PASSES ====================================
+_________________________________ test_replay _________________________________
+---------------------------- Captured stdout call -----------------------------
+21 synthetic rows checked after export
+
+=========================== short test summary info ===========================
+PASSED sim/test_dryer_mc.py::test_is_dry_hits_the_target_with_an_exact_dry_mass
+PASSED sim/test_dryer_mc.py::test_weight_flat_fires_on_the_first_evening_while_the_batch_is_wet
+PASSED sim/test_dryer_mc.py::test_one_point_of_starting_moisture_error_wrecks_the_dry_call
+PASSED sim/test_dryer_mc.py::test_the_kits_hot_flat_rule_calls_dry_without_a_dry_mass_and_never_too_early
+PASSED sim/test_dryer_mc.py::test_uses_the_kits_own_values
+PASSED sim/test_replay.py::test_replay
+PASSED tests/test_core.py::test_moisture
+PASSED tests/test_core.py::test_dry_mass_and_is_dry
+PASSED tests/test_core.py::test_flat_curve
+PASSED tests/test_core.py::test_hot_and_vents
+PASSED tests/test_core.py::test_bad_mass
+PASSED tests/test_core.py::test_flat_curve_counts_as_dry_only_while_the_chamber_is_hot
+12 passed in 7.26s
+
+$ python sim/replay_export.py ../../evidence/solardry/synthetic-export.csv
+
+21 synthetic rows checked after export
+
+$ python sim/dryer_mc.py --runs 50 --seed 20261215 --output ../../evidence/solardry/model.json
+
+
+ideal scale, exact dry mass
+  is_dry:      never  12%   median true MC 10.9%   still >13%   0%   within 1 pt 100%
+  weight_flat: never   0%   median true MC 69.7%   first flat >20%  98%   at night  28%
+  flat, hot:   never  16%   median true MC  8.8%   first flat >13%   0%
+
+HX711 noise 0.2 g
+  is_dry:      never  10%   median true MC 11.2%   still >13%   0%   within 1 pt  96%
+  weight_flat: never   0%   median true MC 69.7%   first flat >20%  98%   at night  56%
+  flat, hot:   never  22%   median true MC  8.5%   first flat >13%   3%
+
+zero drift 0.05 g/degC
+  is_dry:      never  10%   median true MC  9.3%   still >13%   0%   within 1 pt  27%
+  weight_flat: never   0%   median true MC 69.7%   first flat >20%  98%   at night  64%
+  flat, hot:   never  24%   median true MC  8.5%   first flat >13%   3%
+
+dry mass from one oven test (+-1 point of moisture)
+  is_dry:      never  44%   median true MC 19.1%   still >13%  79%   within 1 pt  11%
+  weight_flat: never   0%   median true MC 69.7%   first flat >20%  98%   at night  56%
+  flat, hot:   never  22%   median true MC  8.5%   first flat >13%   3%
+
+dry mass from three oven tests averaged
+  is_dry:      never  40%   median true MC 15.7%   still >13%  60%   within 1 pt  13%
+  weight_flat: never   0%   median true MC 69.7%   first flat >20%  98%   at night  56%
+  flat, hot:   never  22%   median true MC  8.5%   first flat >13%   3%
+
+vents closed at night, ideal scale
+  is_dry:      never   8%   median true MC 10.9%   still >13%   0%   within 1 pt 100%
+  weight_flat: never   0%   median true MC 69.7%   first flat >20%  98%   at night  28%
+  flat, hot:   never  16%   median true MC  8.4%   first flat >13%   0%
+
+wrote ..\..\evidence\solardry\model.json
+
+Result: 12 passed

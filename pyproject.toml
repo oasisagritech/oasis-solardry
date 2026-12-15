@@ -1,6 +1,6 @@
 [project]
 name = "oasis-solardry"
-version = "0.1.0"
+version = "0.2.0"
 description = "Sensor and fan-control kit for an indirect forced-air solar dryer: chamber temperature and humidity, tray weight loss, and a dry-point signal."
 requires-python = ">=3.9"
 license = {text = "MIT"}
