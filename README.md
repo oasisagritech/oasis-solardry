@@ -27,7 +27,7 @@ SolarDry is a sensor and fan-control kit for an indirect forced-air solar cabine
 Author: Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech. Works offline; no cloud service.
 
 ## Cite
-Haddad H. (2026). SolarDry v0.2.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24876762
+Haddad H. (2026). SolarDry v0.2.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24876761
 
 ## License
 
