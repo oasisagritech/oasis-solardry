@@ -5,7 +5,7 @@ type: software
 title: 'SolarDry: chamber climate and tray weight-loss monitoring for indirect solar dryers'
 abstract: 'Sensors for an indirect forced-air solar dryer: chamber and exhaust temperature and humidity,
   and the weight loss of one sample tray, with a signal for when the batch is dry and a warning when the
-  chamber is too hot. It is a research prototype; nothing has been built or measured yet.
+  chamber is too hot. It is a concept (TRL 2); nothing has been built or measured yet.
   Version 0.2.0 adds published software checks on synthetic data (SOFTWARE-EVIDENCE.md); the stage is still concept.'
 authors:
 - given-names: Hicham
