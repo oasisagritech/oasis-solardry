@@ -1,0 +1,8 @@
+{
+  "scad": "load_cell_tray_mount.scad",
+  "parts": [
+    {"name": "load_cell_tray_mount", "define": {}, "stl": "stl/load_cell_tray_mount.stl", "print_axis": "z",
+     "holes": [[[12, 20, 2.5], "z", 4.2], [[108, 20, 2.5], "z", 4.2]],
+     "solid": [[12, 25.5, 4], [108, 14.5, 4], [12, 24, 0.5], [60, 20, 1], [60, 20, 4], [2, 20, 4], [60, 38.8, 4], [60, 1.2, 4], [30, 10, 1], [100, 35, 1]]}
+  ]
+}
