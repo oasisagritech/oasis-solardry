@@ -1,8 +1,98 @@
 {
-  "scad": "load_cell_tray_mount.scad",
-  "parts": [
-    {"name": "load_cell_tray_mount", "define": {}, "stl": "stl/load_cell_tray_mount.stl", "print_axis": "z",
-     "holes": [[[12, 20, 2.5], "z", 4.2], [[108, 20, 2.5], "z", 4.2]],
-     "solid": [[12, 25.5, 4], [108, 14.5, 4], [12, 24, 0.5], [60, 20, 1], [60, 20, 4], [2, 20, 4], [60, 38.8, 4], [60, 1.2, 4], [30, 10, 1], [100, 35, 1]]}
-  ]
+ "scad": "load_cell_tray_mount.scad",
+ "parts": [
+  {
+   "name": "load_cell_tray_mount",
+   "define": {},
+   "stl": "stl/load_cell_tray_mount.stl",
+   "print_axis": "z",
+   "holes": [
+    [
+     [
+      82,
+      20,
+      4
+     ],
+     "z",
+     4.5
+    ],
+    [
+     [
+      92,
+      20,
+      4
+     ],
+     "z",
+     4.5
+    ],
+    [
+     [
+      82,
+      20,
+      1
+     ],
+     "z",
+     8
+    ],
+    [
+     [
+      92,
+      20,
+      1
+     ],
+     "z",
+     8
+    ]
+   ],
+   "solid": [
+    [
+     77,
+     20,
+     4
+    ],
+    [
+     97,
+     20,
+     4
+    ],
+    [
+     30,
+     20,
+     1
+    ],
+    [
+     30,
+     20,
+     3.5
+    ],
+    [
+     2,
+     10,
+     4
+    ],
+    [
+     60,
+     38.8,
+     4
+    ],
+    [
+     60,
+     1.2,
+     4
+    ],
+    [
+     60,
+     2,
+     1
+    ],
+    [
+     40,
+     10,
+     1
+    ]
+   ],
+   "min_saving": -0.5,
+   "why": "2026-12-22: holes and pad moved to fit the 75 mm load cell in the parts list"
+  }
+ ]
 }

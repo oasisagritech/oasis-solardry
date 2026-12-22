@@ -4,22 +4,25 @@
 // (the underside stays flat); rounded corners and chamfered edges. Same size, bolt holes and
 // 5 mm height at the bolts.
 tray_w = 300;    // mm, sample tray width (measure yours)
-cell_l = 80; cell_w = 13; cell_t = 13;   // mm, bar load cell (measure yours)
+cell_l = 75; cell_w = 12.7; cell_t = 12.7;   // mm, bar load cell (measure yours)
 plate_t = 5;
 web_t = 2.4;
 eps = 0.05;
-L = cell_l + 40; W = 40;
-bolts = [[12, 20], [cell_l + 28, 20]];
+L = 120; W = 40;                        // plate, centred over the load cell
+// Adafruit 4541 (75 x 12.7 x 12.7, four M4 holes; maker's drawing): the two holes of one end are 10 mm apart,
+// 22 and 32 mm from the cell's centre. The plate bolts to that free end only.
+bolts = [[L/2 + 22, W/2], [L/2 + 32, W/2]];
+rib_h = 4;                              // 1 mm below the pad, so only the pad touches the cell
 module rr2d(w, d, r) {   // rounded rectangle, centred (hull of four circles)
   rr = min(r, w/2, d/2);
   hull() for (sx = [-1, 1], sy = [-1, 1]) translate([sx*(w/2 - rr), sy*(d/2 - rr)]) circle(r = rr, $fn=32);
 }
 module outline(k=0) { translate([L/2, W/2]) rr2d(L - 2*k, W - 2*k, 5 - k); }
-module rib(a, b) { hull() for (p = [a, b]) translate(p) cylinder(d=2.4, h=plate_t, $fn=16); }
+module rib(a, b) { hull() for (p = [a, b]) translate(p) cylinder(d=2.4, h=rib_h, $fn=16); }
 module mount() {
   difference() {
     union() {
-      // web: 0.6 mm chamfer on the bed edge
+      // web: 0.6 mm chamfer on the bed edge (the flat face holds the tray)
       hull() {
         linear_extrude(height=eps) outline(0.6);
         translate([0,0,0.6]) linear_extrude(height=web_t-0.6) outline();
@@ -30,19 +33,22 @@ module mount() {
           linear_extrude(height=plate_t) outline(0.6);
         }
         union() {
-          // rim
+          // rim (clear of the 12.7 mm wide cell)
           difference() { linear_extrude(height=plate_t) outline(); translate([0,0,-1]) linear_extrude(height=plate_t+2) outline(2.4); }
-          // bolt bosses (the clamping faces)
-          for (p = bolts) translate(p) cylinder(d=12, h=plate_t, $fn=48);
-          // ribs: bolt to bolt, and a diamond to the middle of each long side
-          rib(bolts[0], bolts[1]);
-          for (p = bolts, y = [2, W - 2]) rib(p, [L/2, y]);
+          // clamping pad on the cell's free end
+          hull() for (p = bolts) translate(p) cylinder(d=12, h=plate_t, $fn=48);
+          // ribs: along the middle, and a diamond to the middle of each long side
+          rib([2, W/2], bolts[1]);
+          rib(bolts[1], [L - 2, W/2]);
+          for (y = [2, W - 2]) { rib([2, W/2], [L/2, y]); rib([L/2, y], bolts[0]); }
         }
       }
     }
-    // two bolt holes
-    translate([12, 20, -1]) cylinder(d=4.2, h=plate_t+2, $fn=24);
-    translate([cell_l + 28, 20, -1]) cylinder(d=4.2, h=plate_t+2, $fn=24);
+    // two M4 clearance holes, heads sunk into the tray face
+    for (p = bolts) translate(p) {
+      translate([0, 0, -1]) cylinder(d=4.5, h=plate_t+2, $fn=32);
+      translate([0, 0, -1]) cylinder(d=8, h=3.6, $fn=48);
+    }
   }
 }
 mount();
