@@ -1,11 +1,11 @@
-id,part,qty,notes,price_usd
-01,ESP32-S3 (or Raspberry Pi Zero 2 W),1,logger,
-02,SHT31 temperature and humidity sensor,2,chamber and exhaust,
-03,Bar load cell with HX711 amplifier,1,sample tray,
-04,12 V DC circulation fan,1,with a driver or MOSFET,
-05,Damper actuator or servo,1,optional automatic vent,
-06,Optional: pyranometer or collector air temperature probe,1,,
-07,20 to 30 W solar panel,1,owner design value,
-08,12 V LiFePO4 battery and charge controller,1,also runs the fan,
-09,Mesh trays,1,food-safe,
-10,Optional: solar cabinet build (wood or polycarbonate),1,owner estimate $220-350 including cabinet,
+id,part,qty,notes,unit_usd_low,unit_usd_high,source
+01,ESP32-S3 (or Raspberry Pi Zero 2 W),1,logger,17.50,19.05,https://www.adafruit.com/product/5291
+02,SHT31 temperature and humidity sensor,2,chamber and exhaust,13.95,13.95,https://www.adafruit.com/products/2857
+03,Bar load cell with HX711 amplifier,1,sample tray; 5 kg cell (Adafruit 4541) plus SparkFun HX711,15.45,15.45,https://www.adafruit.com/product/4541
+04,12 V DC circulation fan,1,with a driver or MOSFET,,,Needs a quote
+05,Damper actuator or servo,1,optional automatic vent,5.95,5.95,https://www.adafruit.com/product/169
+06,Optional: pyranometer or collector air temperature probe,1,,,,Needs a quote
+07,20 to 30 W solar panel,1,owner design value,,,Needs a quote
+08,12 V LiFePO4 battery and charge controller,1,also runs the fan,,,Needs a quote
+09,Mesh trays,1,food-safe,,,Needs a quote
+10,Optional: solar cabinet build (wood or polycarbonate),1,owner estimate $220-350 including cabinet,,,Needs a quote
